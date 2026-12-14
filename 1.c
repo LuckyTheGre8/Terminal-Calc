@@ -12,6 +12,7 @@ int multiply(int a, int b){
     return a*b;
 }
 int divide(int a, int b){
+   
     return a/b;
 }
 
@@ -31,6 +32,14 @@ int main(){
     switch(c){
         case ('+'):
             printf("The answer is : %d", add(x,y));
+            break;
+        
+        case('-'):
+            printf("The answer is : %d", subtract(x,y));
+            break;
+        
+        case('x'):
+            printf("The answer is : %d", multiply(x,y));
             break;
         
 
