@@ -1,4 +1,5 @@
 #include<stdio.h>
+#include<math.h>
 
 double add(double a, double b){
     return a+b;
@@ -14,6 +15,9 @@ double multiply(double a, double b){
 double divide(double a, double b){
    
     return a/b;
+}
+double modulo(double a, double b){
+    return fmod(a, b);
 }
 
 void clear_input(void) {
@@ -75,6 +79,14 @@ int main(){
             
             else {printf("The answer is : %g\n", divide(x,y));}
 
+            break;
+
+        case('%'):
+            if (y == 0)
+            {
+                printf("Error: cannot modulo by zero\n");
+            }
+            else {printf("The answer is : %g\n", modulo(x,y));}
             break;
         
         default:
