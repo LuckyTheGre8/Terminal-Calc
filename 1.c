@@ -51,7 +51,14 @@ int main(){
             break;
         
         case('/'):
-            printf("The answer is : %g", divide(x,y));
+            if (y == 0)
+            {
+                printf("Error: cannot divide by zero\n");
+                printf(" inf/nan ");
+
+            }
+            
+            else {printf("The answer is : %g", divide(x,y));}
             break;
         
 
