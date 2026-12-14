@@ -59,8 +59,12 @@ int main(){
             }
             
             else {printf("The answer is : %g", divide(x,y));}
+
             break;
         
+        default:
+            printf("Invalid Operator detected, Please try again");
+            break;
 
     }
     return 0;
