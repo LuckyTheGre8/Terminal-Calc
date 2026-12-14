@@ -17,7 +17,11 @@ int divide(int a, int b){
 
 int main(){
     int x;
-    x=11;
-    printf("%d",x);
+    int y;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &x, &y);
+
+    printf(" %d %d", x, y);
+    
     return 0;
 }
