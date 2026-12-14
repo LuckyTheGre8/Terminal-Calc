@@ -41,7 +41,7 @@ int main(){
     }
     
     printf("Enter the operation you want to perform: ");
-    scanf(" %c", &c);
+    if (scanf(" %c", &c) == EOF) break;
 
     printf("Enter the second number: ");
 
@@ -63,24 +63,14 @@ int main(){
             printf("The answer is : %g \n", subtract(x,y));
             break;
         
-        case('x'):
+        case('x'): case('X') : case('*'):
             printf("The answer is : %g \n", multiply(x,y));
             break;
 
-        case('*'):
-            printf("The answer is : %g \n", multiply(x,y));
-            break;
-        
-        case('X'):
-            printf("The answer is : %g \n", multiply(x,y));
-            break;
-        
         case('/'):
             if (y == 0)
             {
                 printf("Error: cannot divide by zero\n");
-                printf(" inf/nan ");
-
             }
             
             else {printf("The answer is : %g\n", divide(x,y));}
@@ -93,7 +83,7 @@ int main(){
 
     }
     printf("Do you want to continue ? (y/n) : ");
-    scanf(" %c", &m);
+    if (scanf(" %c", &m) == EOF) break;
     if (m == 'n' || m == 'N')
     {
         break;
