@@ -41,6 +41,18 @@ int main(){
         case('x'):
             printf("The answer is : %d", multiply(x,y));
             break;
+
+        case('*'):
+            printf("The answer is : %d", multiply(x,y));
+            break;
+        
+        case('X'):
+            printf("The answer is : %d", multiply(x,y));
+            break;
+        
+        case('/'):
+            printf("The answer is : %d", divide(x,y));
+            break;
         
 
     }
