@@ -20,14 +20,22 @@ int main(){
     double x;
     double y;
     printf("Enter the first number: ");
-    scanf("%lf", &x);
 
+    if (scanf("%lf", &x) != 1) {
+        printf("Invalid number!\n");
+        return 1;
+    }
+    
     char c;
     printf("Enter the operation you want to perform: ");
     scanf(" %c", &c);
 
     printf("Enter the second number: ");
-    scanf("%lf", &y);
+
+    if (scanf("%lf", &y) != 1) {
+        printf("Invalid number!\n");
+        return 1;
+    }
 
     switch(c){
         case ('+'):
