@@ -1,5 +1,7 @@
 #include<stdio.h>
 #include<math.h>
+#include<stdlib.h>
+#include<string.h>
 
 double add(double a, double b){
     return a+b;
@@ -30,43 +32,71 @@ void clear_input(void) {
 
 void print_banner(void) {
     printf("=== Terminal Calculator ===\n");
-    printf("Supported operators: +  -  * (or x/X)  /  %%  ^\n\n");
+    printf("Supported operators: +  -  * (or x/X)  /  %%  ^\n");
+    printf("Tip: type 'ans' for any number after your first result.\n\n");
+}
+
+/* Returns 1 on success, 0 on invalid input, -1 on EOF. */
+int read_operand(const char *prompt, double *out, int has_ans, double last_ans) {
+    char buf[64];
+    if (has_ans) {
+        printf("%s [or 'ans' = %g]: ", prompt, last_ans);
+    } else {
+        printf("%s: ", prompt);
+    }
+
+    if (scanf("%63s", buf) == EOF) {
+        return -1;
+    }
+
+    if (strcmp(buf, "ans") == 0 || strcmp(buf, "ANS") == 0) {
+        if (!has_ans) {
+            clear_input();
+            printf("No previous answer yet!\n");
+            return 0;
+        }
+        *out = last_ans;
+        return 1;
+    }
+
+    char *endptr = NULL;
+    double val = strtod(buf, &endptr);
+    if (endptr == buf || *endptr != '\0' || !isfinite(val)) {
+        clear_input();
+        printf("Invalid number!\n");
+        return 0;
+    }
+
+    *out = val;
+    return 1;
 }
 
 
 int main(){
 
-    double x;
-    double y;
+    double x = 0;
+    double y = 0;
+    double last_ans = 0;
+    int has_ans = 0;
     char c, m;
     int calc_count = 0;
     int error_count = 0;
     print_banner();
     while(1){
 
-    printf("Enter the first number: ");
-
-    if (scanf("%lf", &x) != 1) {
-        if (feof(stdin)) {
-        break;
-    }
-        clear_input();
-        printf("Invalid number!\n");
+    int status = read_operand("Enter the first number", &x, has_ans, last_ans);
+    if (status == -1) break;
+    if (status == 0) {
         error_count++;
-        continue ;
+        continue;
     }
     
     printf("Enter the operation you want to perform: ");
     if (scanf(" %c", &c) == EOF) break;
 
-    printf("Enter the second number: ");
-
-    if (scanf("%lf", &y) != 1) {
-        if (feof(stdin)) {
-        break;
-    }
-        clear_input();
-        printf("Invalid number!\n");
+    status = read_operand("Enter the second number", &y, has_ans, last_ans);
+    if (status == -1) break;
+    if (status == 0) {
         error_count++;
         continue;
     }
@@ -123,6 +153,8 @@ int main(){
 
     if (ok) {
         printf("The answer is : %g\n", result);
+        last_ans = result;
+        has_ans = 1;
         calc_count++;
     } else {
         error_count++;
