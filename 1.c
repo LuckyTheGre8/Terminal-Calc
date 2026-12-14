@@ -18,10 +18,15 @@ int divide(int a, int b){
 int main(){
     int x;
     int y;
-    printf("Enter two numbers: ");
-    scanf("%d %d", &x, &y);
+    printf("Enter the first number: ");
+    scanf("%d", &x);
 
-    printf(" %d %d", x, y);
-    
+    char c;
+    printf("Enter the operation you want to perform: ");
+    scanf(" %c", &c);
+
+    printf("Enter the second number: ");
+    scanf("%d", &y);
+
     return 0;
 }
