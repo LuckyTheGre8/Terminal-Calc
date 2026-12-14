@@ -28,12 +28,18 @@ void clear_input(void) {
     while ((ch = getchar()) != '\n' && ch != EOF) {}
 }
 
+void print_banner(void) {
+    printf("=== Terminal Calculator ===\n");
+    printf("Supported operators: +  -  * (or x/X)  /  %%  ^\n\n");
+}
+
 
 int main(){
 
     double x;
     double y;
     char c, m;
+    print_banner();
     while(1){
 
     printf("Enter the first number: ");
