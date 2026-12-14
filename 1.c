@@ -28,5 +28,12 @@ int main(){
     printf("Enter the second number: ");
     scanf("%d", &y);
 
+    switch(c){
+        case ('+'):
+            printf("The answer is : %d", add(x,y));
+            break;
+        
+
+    }
     return 0;
 }
