@@ -19,6 +19,9 @@ double divide(double a, double b){
 double modulo(double a, double b){
     return fmod(a, b);
 }
+double power(double a, double b){
+    return pow(a, b);
+}
 
 void clear_input(void) {
     int ch;
@@ -88,6 +91,16 @@ int main(){
             }
             else {printf("The answer is : %g\n", modulo(x,y));}
             break;
+
+        case('^'): {
+            double res = power(x, y);
+            if (isnan(res) || isinf(res))
+            {
+                printf("Error: undefined power result\n");
+            }
+            else {printf("The answer is : %g\n", res);}
+            break;
+        }
         
         default:
             printf("Invalid Operator detected, Please try again\n");
