@@ -17,8 +17,12 @@ double divide(double a, double b){
 }
 
 int main(){
+
     double x;
     double y;
+    char c, m;
+    while(1){
+
     printf("Enter the first number: ");
 
     if (scanf("%lf", &x) != 1) {
@@ -26,7 +30,6 @@ int main(){
         return 1;
     }
     
-    char c;
     printf("Enter the operation you want to perform: ");
     scanf(" %c", &c);
 
@@ -39,23 +42,23 @@ int main(){
 
     switch(c){
         case ('+'):
-            printf("The answer is : %g", add(x,y));
+            printf("The answer is : %g \n", add(x,y));
             break;
         
         case('-'):
-            printf("The answer is : %g", subtract(x,y));
+            printf("The answer is : %g \n", subtract(x,y));
             break;
         
         case('x'):
-            printf("The answer is : %g", multiply(x,y));
+            printf("The answer is : %g \n", multiply(x,y));
             break;
 
         case('*'):
-            printf("The answer is : %g", multiply(x,y));
+            printf("The answer is : %g \n", multiply(x,y));
             break;
         
         case('X'):
-            printf("The answer is : %g", multiply(x,y));
+            printf("The answer is : %g \n", multiply(x,y));
             break;
         
         case('/'):
@@ -66,14 +69,22 @@ int main(){
 
             }
             
-            else {printf("The answer is : %g", divide(x,y));}
+            else {printf("The answer is : %g\n", divide(x,y));}
 
             break;
         
         default:
-            printf("Invalid Operator detected, Please try again");
+            printf("Invalid Operator detected, Please try again\n");
             break;
 
     }
+    printf("Do you want to continue ? (y/n) : ");
+    scanf(" %c", &m);
+    if (m == 'n')
+    {
+        break;
+    }
+    
+}
     return 0;
 }
