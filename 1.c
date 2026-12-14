@@ -16,6 +16,12 @@ double divide(double a, double b){
     return a/b;
 }
 
+void clear_input(void) {
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF) {}
+}
+
+
 int main(){
 
     double x;
@@ -26,8 +32,12 @@ int main(){
     printf("Enter the first number: ");
 
     if (scanf("%lf", &x) != 1) {
+        if (feof(stdin)) {
+        break;
+    }
+        clear_input();
         printf("Invalid number!\n");
-        return 1;
+        continue ;
     }
     
     printf("Enter the operation you want to perform: ");
@@ -36,8 +46,12 @@ int main(){
     printf("Enter the second number: ");
 
     if (scanf("%lf", &y) != 1) {
+        if (feof(stdin)) {
+        break;
+    }
+        clear_input();
         printf("Invalid number!\n");
-        return 1;
+        continue;
     }
 
     switch(c){
@@ -80,7 +94,7 @@ int main(){
     }
     printf("Do you want to continue ? (y/n) : ");
     scanf(" %c", &m);
-    if (m == 'n')
+    if (m == 'n' || m == 'N')
     {
         break;
     }
