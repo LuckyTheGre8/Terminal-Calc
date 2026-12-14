@@ -1,57 +1,57 @@
 #include<stdio.h>
 
-int add(int a, int b){
+double add(double a, double b){
     return a+b;
 
 }
-int subtract(int a, int b){
+double subtract(double a, double b){
     return a-b;
 }
 
-int multiply(int a, int b){
+double multiply(double a, double b){
     return a*b;
 }
-int divide(int a, int b){
+double divide(double a, double b){
    
     return a/b;
 }
 
 int main(){
-    int x;
-    int y;
+    double x;
+    double y;
     printf("Enter the first number: ");
-    scanf("%d", &x);
+    scanf("%lf", &x);
 
     char c;
     printf("Enter the operation you want to perform: ");
     scanf(" %c", &c);
 
     printf("Enter the second number: ");
-    scanf("%d", &y);
+    scanf("%lf", &y);
 
     switch(c){
         case ('+'):
-            printf("The answer is : %d", add(x,y));
+            printf("The answer is : %g", add(x,y));
             break;
         
         case('-'):
-            printf("The answer is : %d", subtract(x,y));
+            printf("The answer is : %g", subtract(x,y));
             break;
         
         case('x'):
-            printf("The answer is : %d", multiply(x,y));
+            printf("The answer is : %g", multiply(x,y));
             break;
 
         case('*'):
-            printf("The answer is : %d", multiply(x,y));
+            printf("The answer is : %g", multiply(x,y));
             break;
         
         case('X'):
-            printf("The answer is : %d", multiply(x,y));
+            printf("The answer is : %g", multiply(x,y));
             break;
         
         case('/'):
-            printf("The answer is : %d", divide(x,y));
+            printf("The answer is : %g", divide(x,y));
             break;
         
 
